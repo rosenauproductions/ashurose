@@ -6,7 +6,7 @@ This is the **AshurRose marketing site**, not the FamilyFlow app. Brand: **Ashur
 
 DNS stays at **GoDaddy**. Microsoft 365 email is on this domain. **Do not switch nameservers to Vercel.** Public emails: info@, support@, admin@. Never put chris.rosenau@ on the site.
 
-FamilyFlow is the homepage product (chores + rewards first; wall calendar supports). Hinterviewer only on `/products` → hinterviewer.com. Waitlist is `mailto:info@ashurose.com`.
+FamilyFlow is the homepage product (chores + rewards first; wall calendar supports). Hinterviewer only on `/products` → hinterviewer.com. Homepage CTA is **Start free trial** → https://familyflow.ashurose.com/login?as=parent (30-day trial).
 
 The FamilyFlow **app** already lives at https://familyflow.ashurose.com — repo `/Users/christopherrosenau/Documents/GitHub/family-wall-calendar`. Push to `main` deploys this marketing site on Vercel. Do not force-push.
 
@@ -51,9 +51,9 @@ Read Next.js docs under `node_modules/next/dist/docs/` before using Next APIs �
 - **Do not** call it a studio. **Do not** use “Rosenau Productions” as the site title or header.
 - FamilyFlow story order: **chores + rewards for kids first**; wall calendar and Google Calendar are supporting, not the lead.
 - Homepage is FamilyFlow only. Hinterviewer belongs on `/products` and links out to https://hinterviewer.com/ — do not put Hinterviewer on `/`.
-- Waitlist: `mailto:info@ashurose.com?subject=FamilyFlow%20waitlist` (component: `app/components/waitlist-cta.tsx`). There is no form backend.
+- Sign-up CTA: **Start free trial** → `https://familyflow.ashurose.com/login?as=parent` (component: `app/components/trial-cta.tsx`). The trial is **30 days** (Chris, 2026-12-05). Before launch (Dec 14) the app tells new sign-ups that sign-ups open December 14 and saves their account; after launch (`SIGNUP_OPEN=1`) they go straight in.
 - Public mailboxes on the site: **info@**, **support@**, **admin@**. Personal **chris.rosenau@** is M365 only — keep it off the public site.
-- Current hero still says “FamilyFlow · coming soon” even though the product app is live on the subdomain. Do not silently flip that to a live login link unless the owner asks.
+- Hero badge says “FamilyFlow · 30 days free” (was “coming soon” + waitlist until 2026-12-05, switched for the Dec 14 launch).
 
 ### Palette (live tokens in `app/globals.css`)
 
@@ -100,7 +100,7 @@ Vercel project `family-wall-calendar` owns `familyflow.ashurose.com`. This marke
 | `/familyflow` | `app/familyflow/page.tsx` | Feature walkthrough |
 | `/products` | `app/products/page.tsx` | FamilyFlow + Hinterviewer |
 | Chrome | `app/components/site-chrome.tsx` | Header/footer, logo |
-| Waitlist | `app/components/waitlist-cta.tsx` | mailto CTAs |
+| Trial CTA | `app/components/trial-cta.tsx` | Start free trial → app sign-up |
 | Metadata / OG | `app/layout.tsx` | `metadataBase` https://ashurose.com |
 
 Nav: Home · FamilyFlow · Products · Contact (`/#contact`).
@@ -167,7 +167,7 @@ Marketing copy here; product behavior there. Screenshot updates for this site us
 
 1. Replace `temp-*.png` on `/familyflow` with real FamilyFlow screenshots (chores board, rewards, people, hung tablet/kiosk).
 2. Optional DNS hygiene: point `www` CNAME at `cname.vercel-dns.com` instead of `ashurose.com`. Leave apex `A` at `64.29.17.1`. Do not touch nameservers.
-3. Decide with the owner whether homepage “coming soon” / waitlist should stay, or whether to link https://familyflow.ashurose.com.
+3. (Done 2026-12-05) Homepage “coming soon” / waitlist replaced by Start free trial → the app.
 4. Remove unused starter SVGs and duplicate `public/familyflow.png` if cleaning assets.
 5. GitHub repo description still says “studio” and homepage is `ashurose.vercel.app` — stale; update on GitHub if touching repo metadata.
 6. FamilyFlow **subdomain is done** (app is live). Do not rebuild that on this marketing project.

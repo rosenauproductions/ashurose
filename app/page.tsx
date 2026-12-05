@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "./components/site-chrome";
-import { WaitlistCta } from "./components/waitlist-cta";
+import { TrialCta } from "./components/trial-cta";
 
 /**
  * FamilyFlow sales homepage. Story order: chores + rewards first, then every
@@ -208,7 +208,7 @@ export default function Home() {
           <div aria-hidden className="pointer-events-none absolute right-[8%] top-24 hidden h-40 w-40 rounded-[2rem] bg-sky/25 lg:block" />
 
           <div className="relative mx-auto w-full max-w-6xl px-6">
-            <p className="inline-flex rounded-full bg-sky-deep px-3 py-1 text-[11px] font-semibold uppercase text-card">FamilyFlow · coming soon</p>
+            <p className="inline-flex rounded-full bg-sky-deep px-3 py-1 text-[11px] font-semibold uppercase text-card">FamilyFlow · 30 days free</p>
             <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-[1.08] sm:text-6xl lg:text-[4.4rem]">
               Chores they finish. <span className="text-cta">Rewards they can see.</span>
             </h1>
@@ -216,7 +216,7 @@ export default function Home() {
               One family hub on every phone, tablet and computer. Chores, rewards, money, homework and the week, all in one place.
             </p>
             <div className="mt-8">
-              <WaitlistCta variant="light" />
+              <TrialCta variant="light" />
             </div>
           </div>
 
@@ -376,7 +376,7 @@ export default function Home() {
         <section id="pricing" className="mx-auto w-full max-w-6xl px-6 pb-20">
           <p className={kicker}>Plans</p>
           <h2 className={h2}>Simple pricing. Try it free.</h2>
-          <p className={lede}>Every family starts with a 15-day free trial of everything. Save about two months by paying yearly.</p>
+          <p className={lede}>Every family starts with a 30-day free trial of everything, no card needed. Save about two months by paying yearly.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {plans.map((p) => (
               <article
@@ -437,10 +437,10 @@ export default function Home() {
         <section id="contact" className="mx-auto mb-16 w-full max-w-6xl px-6">
           <div className="relative overflow-hidden rounded-[2rem] bg-cta px-8 py-14 text-white sm:px-14">
             <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-mist/40" />
-            <h2 className="relative text-4xl font-bold sm:text-5xl">Be one of the first families.</h2>
-            <p className="relative mt-4 max-w-lg text-lg text-white/85">Join the waitlist, or write to us with questions. We read every note.</p>
+            <h2 className="relative text-4xl font-bold sm:text-5xl">Try FamilyFlow free for 30 days.</h2>
+            <p className="relative mt-4 max-w-lg text-lg text-white/85">Set up your family in a few minutes. Questions? Write to <a className="font-semibold underline decoration-mist decoration-2 underline-offset-4 hover:text-mist" href="mailto:support@ashurose.com">support@ashurose.com</a>. We read every note.</p>
             <div className="relative mt-8">
-              <WaitlistCta variant="on-cta" />
+              <TrialCta variant="on-cta" />
             </div>
           </div>
         </section>
