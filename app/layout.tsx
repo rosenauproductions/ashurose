@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Libre_Franklin } from "next/font/google";
 import "./globals.css";
+import { TRIAL_DAYS } from "./links";
 
 const libreFranklin = Libre_Franklin({
   variable: "--font-libre-franklin",
@@ -10,13 +11,13 @@ const libreFranklin = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ashurose.com"),
+  metadataBase: new URL("https://www.ashurose.com"),
   title: {
-    default: "AshurRose",
+    default: "FamilyFlow by AshurRose: chores kids finish, rewards they can see",
     template: "%s · AshurRose",
   },
-  description:
-    "FamilyFlow helps families organize kids’ chores and reward them on a shared wall. From AshurRose.",
+  description: `FamilyFlow helps kids get their chores done and earn rewards they care about, on every phone, tablet and computer in the house. Free for ${TRIAL_DAYS} days.`,
+  alternates: { canonical: "./" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -24,14 +25,9 @@ export const metadata: Metadata = {
     ],
     apple: "/icon.png",
   },
-  openGraph: {
-    title: "AshurRose",
-    description:
-      "FamilyFlow helps families organize kids’ chores and reward them on a shared wall. From AshurRose.",
-    url: "https://ashurose.com",
-    siteName: "AshurRose",
-    type: "website",
-  },
+  // A shared link shows the page's own title and description, with app/opengraph-image.jpg.
+  openGraph: { siteName: "AshurRose", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
