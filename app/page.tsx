@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SiteFooter, SiteHeader } from "./components/site-chrome";
-import { WaitlistCta } from "./components/waitlist-cta";
+import { TrialCta } from "./components/trial-cta";
+import { PRIVACY_URL, TERMS_URL, TRIAL_DAYS } from "./links";
 
 /**
  * FamilyFlow sales homepage. Story order: chores + rewards first, then every
@@ -63,7 +64,7 @@ const screens = [
   },
   {
     name: "Tablets and TV",
-    body: "Apps for Android tablets and Samsung TVs. Pair with a QR code and it starts with the device.",
+    body: "Any tablet with a web browser works. A TV with one does too: scan the code on its screen with your phone, and it's linked.",
   },
   {
     name: "A kitchen screen, if you like",
@@ -90,13 +91,14 @@ const helper = [
   ["Olive walks you through it", "Making your first chore? Olive steps through each box and explains what it does."],
   ["Asks and answers", "“How do I add a reward?” She knows the app, and takes you right to the spot."],
   ["Fixes problems", "Something not working? She runs a few checks, tries a fix, and opens a support ticket if she can't solve it."],
-  ["Cheers the kids on", "A little “nice job!” when they finish, and the news about what's new."],
+  ["Cheers the kids on", "She celebrates when they finish. Kids can turn her into one of 24 animals, and pick her color and name."],
 ];
 
 const printables = [
   ["Chore and job charts", "A cute chart for each kid with a picture for every chore. Pick what shows, hide what doesn't (brushing teeth, say)."],
   ["Scan it back in", "Snap a photo of the filled-in chart with your phone. FamilyFlow checks everything off for you."],
   ["Homework planner and lists", "A weekly homework page for each kid, and grocery or packing lists with room to write."],
+  ["The family calendar", "One month or a whole year, in six styles, with a theme for each season."],
 ];
 
 const featureGroups: Array<{ title: string; items: string[] }> = [
@@ -133,9 +135,10 @@ const featureGroups: Array<{ title: string; items: string[] }> = [
   {
     title: "Every screen",
     items: [
-      "Parent and kid phone apps",
+      "A phone view for parents, and one for kids",
       "Desktop for planning",
-      "Android tablet and Samsung TV apps",
+      "Tablets and TVs",
+      "Its own icon on your Home Screen",
       "Changes show everywhere in seconds",
       "Optional shared kitchen screen with kiosk mode",
       "Parent PIN lock on shared screens",
@@ -146,7 +149,7 @@ const featureGroups: Array<{ title: string; items: string[] }> = [
     items: [
       "Guided tours, field by field",
       "Answers questions and troubleshoots",
-      "Printable chore, job, homework and list pages",
+      "Printable chore, job, homework, list and calendar pages",
       "Scan a filled-in chart to check it off",
       "Weather, clock and school news",
     ],
@@ -173,8 +176,11 @@ const plans = [
 
 const faqs = [
   ["Do I need special hardware?", "No. FamilyFlow works on the phones, tablets and computers you already have. A shared screen in the kitchen is an optional extra; any tablet or touch screen will do."],
+  ["Is there an app to download?", "Not yet, and you don't need one. FamilyFlow opens in the web browser. Add it to your Home Screen and it gets its own icon and opens full screen, like an app."],
   ["Do my kids need their own phones or email?", "No email, ever. Kids sign in with a simple code on any phone, tablet or computer, or use a shared family device."],
   ["Do I have to use Google Calendar?", "No. FamilyFlow has its own family calendar. If you already use Google, connect it and pick which calendars show."],
+  [`What happens after the ${TRIAL_DAYS} days?`, "You pick a plan to keep going. If you don't, nothing is deleted: your family can still look at everything, but can't add or check off anything until you do. We never charge you unless you pick a plan."],
+  ["Can I cancel?", "Any time, in Settings. You keep your plan until the end of the month or year you paid for, and you won't be charged again."],
   ["Who can see our family's information?", "Only your family. Google sign-in keys are encrypted, and our support team can't look at your family unless a parent says yes."],
 ];
 
@@ -208,7 +214,7 @@ export default function Home() {
           <div aria-hidden className="pointer-events-none absolute right-[8%] top-24 hidden h-40 w-40 rounded-[2rem] bg-sky/25 lg:block" />
 
           <div className="relative mx-auto w-full max-w-6xl px-6">
-            <p className="inline-flex rounded-full bg-sky-deep px-3 py-1 text-[11px] font-semibold uppercase text-card">FamilyFlow · coming soon</p>
+            <p className="inline-flex rounded-full bg-sky-deep px-3 py-1 text-[11px] font-semibold uppercase text-card">FamilyFlow · {TRIAL_DAYS} days free</p>
             <h1 className="mt-6 max-w-4xl text-5xl font-bold leading-[1.08] sm:text-6xl lg:text-[4.4rem]">
               Chores they finish. <span className="text-cta">Rewards they can see.</span>
             </h1>
@@ -216,7 +222,7 @@ export default function Home() {
               One family hub on every phone, tablet and computer. Chores, rewards, money, homework and the week, all in one place.
             </p>
             <div className="mt-8">
-              <WaitlistCta variant="light" />
+              <TrialCta variant="light" />
             </div>
           </div>
 
@@ -267,7 +273,7 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase text-mist">On every screen you already have</p>
             <h2 className="mt-3 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">Change it anywhere. Every screen updates.</h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-mist">
-              Phone apps for parents and kids, Desktop for planning the week, and tablet and TV apps. Want a shared screen in the kitchen? That works too.
+              Nothing to download. FamilyFlow opens in the web browser, with a phone view for parents, one for kids, and Desktop for planning the week. Want a shared screen in the kitchen? That works too.
             </p>
             <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
               <figure>
@@ -376,7 +382,9 @@ export default function Home() {
         <section id="pricing" className="mx-auto w-full max-w-6xl px-6 pb-20">
           <p className={kicker}>Plans</p>
           <h2 className={h2}>Simple pricing. Try it free.</h2>
-          <p className={lede}>Every family starts with a 15-day free trial of everything. Save about two months by paying yearly.</p>
+          <p className={lede}>
+            Every family starts with everything, free for {TRIAL_DAYS} days, no card needed. Save about two months by paying yearly.
+          </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {plans.map((p) => (
               <article
@@ -384,7 +392,7 @@ export default function Home() {
                 className={`relative rounded-[1.75rem] p-8 sm:p-10 ${p.featured ? "bg-foreground text-card shadow-[0_24px_60px_rgba(28,36,48,0.2)]" : "border border-line bg-card"}`}
               >
                 {p.featured ? (
-                  <span className="absolute right-6 top-6 rounded-full bg-cta px-3 py-1 text-xs font-semibold uppercase text-white">Most families</span>
+                  <span className="absolute right-6 top-6 rounded-full bg-cta px-3 py-1 text-xs font-semibold uppercase text-white">In your free trial</span>
                 ) : null}
                 <h3 className="text-2xl font-semibold">{p.name}</h3>
                 <p className={`mt-1 ${p.featured ? "text-mist" : "text-muted"}`}>{p.blurb}</p>
@@ -406,6 +414,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
+            Prices are in US dollars, plus sales tax where it applies. Plans renew each month or year until you cancel, any time, in Settings. Stripe handles the payments, so we never see your full card number.{" "}
+            <a className="underline underline-offset-2 hover:text-foreground" href={`${TERMS_URL}#billing`}>
+              Cancelling and refunds
+            </a>
+          </p>
         </section>
 
         {/* Privacy + FAQ */}
@@ -418,7 +432,7 @@ export default function Home() {
                 No ads, and we don’t sell data. Google sign-in keys are encrypted. Our support team can’t look at your family unless a parent gives permission, and you can download or delete everything any time.
               </p>
               <p className="mt-6">
-                <a className="text-sm font-semibold text-cta underline decoration-cta decoration-2 underline-offset-4 hover:opacity-80" href="https://familyflow.ashurose.com/privacy">
+                <a className="text-sm font-semibold text-cta underline decoration-cta decoration-2 underline-offset-4 hover:opacity-80" href={PRIVACY_URL}>
                   Read the Privacy & Security page
                 </a>
               </p>
@@ -436,11 +450,17 @@ export default function Home() {
 
         <section id="contact" className="mx-auto mb-16 w-full max-w-6xl px-6">
           <div className="relative overflow-hidden rounded-[2rem] bg-cta px-8 py-14 text-white sm:px-14">
-            <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-mist/40" />
-            <h2 className="relative text-4xl font-bold sm:text-5xl">Be one of the first families.</h2>
-            <p className="relative mt-4 max-w-lg text-lg text-white/85">Join the waitlist, or write to us with questions. We read every note.</p>
+            <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 hidden h-40 w-40 rounded-full bg-mist/40 sm:block" />
+            <h2 className="relative text-4xl font-bold sm:text-5xl">Try FamilyFlow free for {TRIAL_DAYS} days.</h2>
+            <p className="relative mt-4 max-w-lg text-lg text-white/85">
+              Set up your family in a few minutes. Questions? Write to{" "}
+              <a className="font-semibold underline decoration-mist decoration-2 underline-offset-4 hover:text-mist" href="mailto:support@ashurose.com">
+                support@ashurose.com
+              </a>
+              . We read every note.
+            </p>
             <div className="relative mt-8">
-              <WaitlistCta variant="on-cta" />
+              <TrialCta variant="on-cta" />
             </div>
           </div>
         </section>

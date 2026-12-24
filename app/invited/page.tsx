@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import deskShot from "../../public/shots/desk.webp";
 import oliveShot from "../../public/shots/olive.webp";
-import wallShot from "../../public/shots/wall.webp";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { PRIVACY_URL, SIGN_IN_URL } from "../links";
 
 /**
- * Landing page for families invited into the FamilyFlow early program.
+ * Landing page for families we invite to use FamilyFlow for free.
  * Not linked from the nav and kept out of search — it's shared by link only.
  */
 export const metadata: Metadata = {
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
     "You’ve been invited to help shape FamilyFlow. It’s free for your family in exchange for honest feedback and your wish list.",
   robots: { index: false, follow: false },
 };
-
-const APP_URL = "https://familyflow.ashurose.com/login";
 
 function Step({ n, title, body }: { n: number; title: string; body: React.ReactNode }) {
   return (
@@ -58,9 +57,9 @@ export default function InvitedPage() {
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
                 FamilyFlow puts your kids’ chores, rewards, and the family week on
-                one shared screen. You’re one of a small group of families
-                using it before it opens to everyone — and what you tell us
-                decides what it becomes.
+                every phone, tablet, and computer in the house. You’re one of the
+                first families using it, and what you tell us decides what it
+                becomes.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
@@ -79,8 +78,8 @@ export default function InvitedPage() {
             </div>
             <figure className="overflow-hidden rounded-[2rem] border-[6px] border-card shadow-[0_30px_70px_rgba(28,36,48,0.16)]">
               <Image
-                src={wallShot}
-                alt="FamilyFlow on a kitchen wall screen: the family’s week, each kid’s chores, weather, school news and the time"
+                src={deskShot}
+                alt="FamilyFlow on a computer: how each kid is doing today, with chores done, homework, money and points"
                 priority
                 sizes="(max-width: 1024px) 100vw, 520px"
                 className="h-auto w-full"
@@ -122,7 +121,7 @@ export default function InvitedPage() {
             </div>
             <p className="mt-8 text-lg leading-8 text-white/90">
               That’s it. Keep the feedback coming and FamilyFlow stays free
-              for your family — now, and after FamilyFlow officially launches.
+              for your family, even when other families pay for it.
             </p>
           </div>
         </section>
@@ -166,15 +165,16 @@ export default function InvitedPage() {
               <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               <Step
                 n={1}
-                title="Sign in with Google"
+                title="Sign in"
                 body={
                   <>
                     Open{" "}
-                    <a className="font-semibold text-cta hover:underline" href={APP_URL}>
+                    <a className="font-semibold text-cta hover:underline" href={SIGN_IN_URL}>
                       familyflow.ashurose.com
                     </a>{" "}
-                    and sign in with the Google account we invited. If you
-                    were given an invite code, enter it when asked.
+                    and sign in with the email address we invited, using Google
+                    or a code we email you. If we gave you a sign-up code, enter
+                    it when asked.
                   </>
                 }
               />
@@ -198,11 +198,11 @@ export default function InvitedPage() {
                 <p className="text-lg font-semibold">
                   Ready? Step 1 starts here.
                   <span className="block text-sm font-normal text-white/85">
-                    Use the same Google account we sent your invite to.
+                    Use the email address we sent your invite to.
                   </span>
                 </p>
                 <a
-                  href={APP_URL}
+                  href={SIGN_IN_URL}
                   className="inline-flex shrink-0 rounded-full bg-card px-7 py-3.5 text-base font-bold text-foreground hover:bg-frost"
                 >
                   Open FamilyFlow →
@@ -260,7 +260,7 @@ export default function InvitedPage() {
                   Your family’s information is yours. See the{" "}
                   <a
                     className="font-semibold text-foreground underline decoration-cta decoration-2 underline-offset-4 hover:text-cta"
-                    href="https://familyflow.ashurose.com/privacy"
+                    href={PRIVACY_URL}
                   >
                     privacy page
                   </a>{" "}
@@ -276,10 +276,9 @@ export default function InvitedPage() {
               </h3>
               <div className="mt-3 max-w-3xl space-y-3 leading-7 text-muted">
                 <p>
-                  While FamilyFlow is in this early development stage, there are
-                  no apps to download from the App Store or Google Play yet.
-                  Instead, FamilyFlow runs in your web browser and gives you the
-                  same experience the apps will — on a phone, a tablet, or a
+                  There are no apps to download from the App Store or Google Play
+                  yet. Instead, FamilyFlow runs in your web browser and gives you
+                  the same experience the apps will — on a phone, a tablet, or a
                   computer.
                 </p>
                 <p>
@@ -289,9 +288,9 @@ export default function InvitedPage() {
                   It gets its own icon and opens full-screen, just like an app.
                 </p>
                 <p>
-                  When FamilyFlow goes live, we’ll release real apps — and your
-                  family <strong className="text-foreground">stays free</strong>{" "}
-                  after launch, too.
+                  App-store apps come later. Your family{" "}
+                  <strong className="text-foreground">stays free</strong> then,
+                  too.
                 </p>
               </div>
             </div>
@@ -340,7 +339,7 @@ export default function InvitedPage() {
               </p>
             </div>
             <a
-              href={APP_URL}
+              href={SIGN_IN_URL}
               className="inline-flex rounded-full bg-card px-6 py-3 text-sm font-semibold text-foreground hover:bg-frost"
             >
               Open FamilyFlow
