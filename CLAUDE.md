@@ -112,21 +112,10 @@ Nav: Home · FamilyFlow · Products · Contact (`/#contact`).
 - `public/ashurrose-logo.png` — wordmark used in header/footer
 - `public/icon.png`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`, `public/favicon.ico` — AR monogram tab icon (mist crop so it reads at small sizes)
 
-**Real FamilyFlow screenshots (keep until replaced with newer captures)**
+**FamilyFlow pictures**
 
-- `public/familyflow-wall.png` — kitchen wall (also duplicated as unused `public/familyflow.png`)
-- `public/familyflow-household.png` — people and colors
-- `public/familyflow-settings.png` — Google Calendar / RSS settings
-- `public/familyflow-appearance.png` — appearance / clock / view
-
-Used on `/` and `/products`. Household, settings, and appearance also used on `/familyflow`.
-
-**Temp illustrations — replace with real product shots** (`app/familyflow/page.tsx` only)
-
-- `public/temp-chores.png` — generic checklist
-- `public/temp-rewards.png` — generic star
-- `public/temp-people.png` — generic colored dots
-- `public/temp-wall-tablet.png` — generic wall tablet
+- `public/shots/*.webp` — taken from the app with the demo family, the Parkers. Used on `/`, `/products` and `/invited`.
+- Only ever use the demo family here. This repo and everything in `public/` can be seen by anyone, used on a page or not, so no pictures from a family's own account.
 
 **Leftover Next.js starter (unused)**
 
@@ -165,9 +154,8 @@ Marketing copy here; product behavior there. Screenshot updates for this site us
 
 ## Open next steps
 
-1. Replace `temp-*.png` on `/familyflow` with real FamilyFlow screenshots (chores board, rewards, people, hung tablet/kiosk).
-2. Optional DNS hygiene: point `www` CNAME at `cname.vercel-dns.com` instead of `ashurose.com`. Leave apex `A` at `64.29.17.1`. Do not touch nameservers.
-3. Decide with the owner whether homepage “coming soon” / waitlist should stay, or whether to link https://familyflow.ashurose.com.
-4. Remove unused starter SVGs and duplicate `public/familyflow.png` if cleaning assets.
-5. GitHub repo description still says “studio” and homepage is `ashurose.vercel.app` — stale; update on GitHub if touching repo metadata.
-6. FamilyFlow **subdomain is done** (app is live). Do not rebuild that on this marketing project.
+1. Optional DNS hygiene: point `www` CNAME at `cname.vercel-dns.com` instead of `ashurose.com`. Leave apex `A` at `64.29.17.1`. Do not touch nameservers.
+2. Decide with the owner whether homepage “coming soon” / waitlist should stay, or whether to link https://familyflow.ashurose.com.
+3. Remove unused starter SVGs if cleaning assets.
+4. GitHub repo description still says “studio” and homepage is `ashurose.vercel.app` — stale; update on GitHub if touching repo metadata.
+5. FamilyFlow **subdomain is done** (app is live). Do not rebuild that on this marketing project.
