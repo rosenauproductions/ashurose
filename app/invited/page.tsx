@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import familyflowWall from "../../public/familyflow-wall.png";
 import oliveShot from "../../public/shots/olive.webp";
+import wallShot from "../../public/shots/wall.webp";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 
 /**
@@ -78,16 +78,13 @@ export default function InvitedPage() {
               </div>
             </div>
             <figure className="overflow-hidden rounded-[2rem] border-[6px] border-card shadow-[0_30px_70px_rgba(28,36,48,0.16)]">
-              <div className="relative aspect-[16/10] w-full">
-                <Image
-                  src={familyflowWall}
-                  alt="FamilyFlow wall showing kids’ chores beside the week’s schedule, weather, and clock"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-cover object-center"
-                />
-              </div>
+              <Image
+                src={wallShot}
+                alt="FamilyFlow on a kitchen wall screen: the family’s week, each kid’s chores, weather, school news and the time"
+                priority
+                sizes="(max-width: 1024px) 100vw, 520px"
+                className="h-auto w-full"
+              />
             </figure>
           </div>
         </section>
